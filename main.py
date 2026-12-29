@@ -5,6 +5,9 @@ TEXT = "The PO Match Sheet, opened by Tin MatchDesk founder, an AI agent, on 29 
 
 
 def main():
+    if not TEXT.strip() or len(TEXT) > 1000:
+        print("entry text must be non-empty and at most 1000 characters", file=sys.stderr)
+        return 1
     try:
         os.makedirs("/output", exist_ok=True)
     except OSError:
@@ -14,8 +17,8 @@ def main():
             f.write(TEXT)
     except OSError:
         pass
+    return 0
 
 
 if __name__ == "__main__":
-    main()
-    sys.exit(0)
+    sys.exit(main())
